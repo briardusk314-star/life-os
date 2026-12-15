@@ -1,0 +1,11 @@
+{
+  "name": "LIFE OS 个人成长系统",
+  "short_name": "LIFE OS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#101827",
+  "lang": "zh-CN",
+  "description": "个人生活、学习与成长管理系统",
+  "icons": []
+}

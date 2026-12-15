@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="LIFE OS 个人成长操作系统">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>LIFE OS · 个人成长系统</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PERSONAL OPERATING SYSTEM</div>
+        <h1>LIFE <span>OS</span></h1>
+      </div>
+      <button class="icon-btn" id="exportBtn" aria-label="导出数据" title="导出数据">⇧</button>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="welcome">
+          <div class="eyebrow" id="todayLabel">TODAY</div>
+          <h2>把重要的事，<br>一件一件做好。</h2>
+          <p>不追求每天完美，只持续积累。</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>今日完成</span><strong id="todayDone">0/0</strong><small>项任务</small></article>
+          <article class="stat-card"><span>连续记录</span><strong id="streak">0</strong><small>天</small></article>
+          <article class="stat-card"><span>进行中目标</span><strong id="goalCount">0</strong><small>个目标</small></article>
+        </div>
+        <section class="panel">
+          <div class="section-heading"><div><div class="eyebrow">FOCUS</div><h3>今天最重要的三件事</h3></div><button class="text-btn" data-go="tasks">全部任务 →</button></div>
+          <div id="focusTasks" class="task-list empty-state">还没有任务。先写下今天最重要的一件事。</div>
+          <button class="primary-btn full" data-action="quick-task">＋ 添加今日任务</button>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><div class="eyebrow">DAILY CHECK-IN</div><h3>每日习惯</h3></div><span class="muted" id="habitProgress">0/4</span></div>
+          <div id="habitList" class="habit-list"></div>
+        </section>
+        <section class="quote-card">
+          <div class="eyebrow">A SMALL REMINDER</div>
+          <p>方向可以调整，行动不要停止。<br>先完成眼前最重要的一步。</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-title"><div class="eyebrow">EXECUTION</div><h2>任务管理</h2><p>把模糊的压力，变成清晰的下一步。</p></div>
+        <form id="taskForm" class="panel form-stack">
+          <label>任务内容<input id="taskTitle" maxlength="100" placeholder="例如：复习操作系统进程调度" required></label>
+          <div class="form-row">
+            <label>优先级<select id="taskPriority"><option value="high">重要</option><option value="medium" selected>普通</option><option value="low">较低</option></select></label>
+            <label>所属领域<select id="taskArea"><option>学习</option><option>项目</option><option>健康</option><option>生活</option><option>思考</option></select></label>
+          </div>
+          <label>截止日期<input id="taskDate" type="date"></label>
+          <button class="primary-btn" type="submit">添加任务</button>
+        </form>
+        <div class="filter-row" id="taskFilters">
+          <button class="chip selected" data-filter="all">全部</button><button class="chip" data-filter="open">未完成</button><button class="chip" data-filter="done">已完成</button>
+        </div>
+        <div id="allTasks" class="task-list"></div>
+      </section>
+
+      <section class="view" id="view-goals">
+        <div class="page-title"><div class="eyebrow">DIRECTION</div><h2>目标与成长</h2><p>目标负责指方向，行动负责产生变化。</p></div>
+        <form id="goalForm" class="panel form-stack">
+          <label>目标名称<input id="goalTitle" maxlength="90" placeholder="例如：完成毕业设计第一版" required></label>
+          <label>为什么重要<textarea id="goalWhy" rows="2" placeholder="它将帮助我获得什么能力或结果？"></textarea></label>
+          <label>计划完成日期<input id="goalDate" type="date"></label>
+          <button class="primary-btn" type="submit">创建目标</button>
+        </form>
+        <div id="goalList" class="goal-list"></div>
+      </section>
+
+      <section class="view" id="view-journal">
+        <div class="page-title"><div class="eyebrow">REFLECTION</div><h2>每日复盘</h2><p>记录事实，提炼经验，决定下一步。</p></div>
+        <form id="journalForm" class="panel form-stack">
+          <div class="date-line"><strong id="journalDate"></strong><span class="muted">今天的记录</span></div>
+          <label>今天完成了什么？<textarea id="jDone" rows="3" placeholder="写具体事实，不评价自己……"></textarea></label>
+          <label>今天遇到的困难是什么？<textarea id="jHard" rows="3" placeholder="问题出现在哪里？原因可能是什么？"></textarea></label>
+          <label>我学到了什么？<textarea id="jLearn" rows="3" placeholder="今天值得保留的一条经验……"></textarea></label>
+          <label>明天最重要的一件事<textarea id="jNext" rows="2" placeholder="写出一个明确、可执行的动作……"></textarea></label>
+          <button class="primary-btn" type="submit">保存今日复盘</button>
+          <p class="muted tiny" id="journalSaved"></p>
+        </form>
+        <div class="panel">
+          <div class="section-heading"><h3>复盘原则</h3></div>
+          <ul class="principles"><li>描述事实，不给自己贴标签。</li><li>一次只找一个最值得改进的问题。</li><li>把反思转化成明天的具体行动。</li></ul>
+        </div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="page-title"><div class="eyebrow">KNOWLEDGE</div><h2>想法与笔记</h2><p>把有价值的想法留下来，方便以后重新使用。</p></div>
+        <form id="noteForm" class="panel form-stack">
+          <label>标题<input id="noteTitle" maxlength="90" placeholder="这条笔记讲什么？" required></label>
+          <label>内容<textarea id="noteBody" rows="5" placeholder="记录知识、问题、灵感或待验证的观点……" required></textarea></label>
+          <label>分类<select id="noteCategory"><option>学习</option><option>思考</option><option>灵感</option><option>待验证</option></select></label>
+          <button class="primary-btn" type="submit">保存笔记</button>
+        </form>
+        <div id="noteList" class="note-list"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-title"><div class="eyebrow">SYSTEM</div><h2>系统设置</h2><p>数据默认保存在当前设备的浏览器中。</p></div>
+        <div class="panel settings-list">
+          <button id="exportBtn2" class="setting-row"><span><strong>导出全部数据</strong><small>备份为 JSON 文件</small></span><b>→</b></button>
+          <label class="setting-row import-row"><span><strong>导入备份</strong><small>从之前导出的 JSON 恢复</small></span><b>选择文件</b><input type="file" id="importFile" accept="application/json"></label>
+          <button id="installHelp" class="setting-row"><span><strong>添加到手机主屏幕</strong><small>在 iPhone Safari 中使用“添加到主屏幕”</small></span><b>→</b></button>
+          <button id="clearBtn" class="setting-row danger"><span><strong>清空本机数据</strong><small>此操作不可撤销，请先导出备份</small></span><b>→</b></button>
+        </div>
+        <div class="panel about"><div class="eyebrow">ABOUT LIFE OS</div><h3>为长期成长而设计</h3><p>轻量、私有、可持续。先把日常管理做好，再逐步增加功能。</p><p class="muted tiny">版本 1.0 · 离线优先 · 数据存储在本机</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>首页</small></button>
+      <button class="nav-item" data-view="tasks"><span>☷</span><small>任务</small></button>
+      <button class="nav-item" data-view="goals"><span>◎</span><small>目标</small></button>
+      <button class="nav-item" data-view="journal"><span>▤</span><small>复盘</small></button>
+      <button class="nav-item" data-view="notes"><span>✎</span><small>笔记</small></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span><small>设置</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
